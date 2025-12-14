@@ -1,0 +1,55 @@
+# Test Input Cases for NIC Validator
+# ====================================
+
+# Valid OLD NIC (9 digits + V/X)
+931234567V
+123456789X
+800987654V
+751234567X
+650123456V
+
+# Valid NEW NIC (12 digits)
+199923456789
+200034567890
+199812345678
+200156712345
+198723456789
+
+# Invalid OLD NIC - Wrong suffix
+931234567Z
+123456789Y
+800987654A
+
+# Invalid OLD NIC - Wrong length
+12345678V
+1234567890V
+123V
+
+# Invalid NEW NIC - Contains letters
+1993A2345678
+199923B56789
+20001234567A
+
+# Invalid NEW NIC - Wrong length
+12345678901
+1234567890123
+123456789
+
+# Invalid - Empty or whitespace
+<empty>
+   
+
+# Invalid - Special characters
+931234567V!
+199923456789@
+#931234567V
+
+# Invalid - Mixed formats
+931234567V12
+199923456789V
+
+# Edge cases
+000000000V
+999999999X
+000000000000
+999999999999

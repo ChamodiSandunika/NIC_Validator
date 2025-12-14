@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIC Validator - Sri Lankan NIC Verification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Load Mermaid before any content -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#BBDEFB',
+                primaryTextColor: '#000',
+                primaryBorderColor: '#1565C0',
+                lineColor: '#667eea',
+                secondaryColor: '#C8E6C9',
+                tertiaryColor: '#FFCDD2'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+        window.mermaid = mermaid;
+    </script>
+    <!-- Background Animation -->
+    <div class="animated-background">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-icon">
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="60" height="60" rx="12" fill="url(#gradient1)"/>
+                    <path d="M30 15L40 20V35C40 40 35 43 30 45C25 43 20 40 20 35V20L30 15Z" stroke="white" stroke-width="2.5" fill="none"/>
+                    <path d="M27 30L29 32L33 28" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="gradient1" x1="0" y1="0" x2="60" y2="60">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="100%" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>Sri Lankan NIC Validator</h1>
+            <p class="subtitle">DFA & Regular Expression Based Verification System</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Information Section -->
+            <section class="info-section">
+                <div class="section-header">
+                    <div class="section-icon">📋</div>
+                    <h2>Supported NIC Formats</h2>
+                </div>
+                <div class="format-cards">
+                    <div class="format-card old-nic">
+                        <div class="card-icon">🆔</div>
+                        <h3>OLD NIC (Pre-2016)</h3>
+                        <div class="format-divider"></div>
+                        <p class="format-pattern">9 digits + V/X</p>
+                        <div class="format-example-box">
+                            <span class="label">Example:</span>
+                            <code>931234567V</code>
+                        </div>
+                        <div class="format-regex-box">
+                            <span class="label">Regex:</span>
+                            <code>^[0-9]{9}[VX]$</code>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature">✓ Legacy Format</span>
+                            <span class="feature">✓ Case Insensitive</span>
+                        </div>
+                    </div>
+                    <div class="format-card new-nic">
+                        <div class="card-icon">🆕</div>
+                        <h3>NEW NIC (Post-2016)</h3>
+                        <div class="format-divider"></div>
+                        <p class="format-pattern">12 digits</p>
+                        <div class="format-example-box">
+                            <span class="label">Example:</span>
+                            <code>199923456789</code>
+                        </div>
+                        <div class="format-regex-box">
+                            <span class="label">Regex:</span>
+                            <code>^[0-9]{12}$</code>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature">✓ Modern Format</span>
+                            <span class="feature">✓ Info Extraction</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DFA State Diagram - Always Visible -->
+            <section class="diagram-section">
+                <div class="section-header">
+                    <div class="section-icon">📊</div>
+                    <h2>DFA State Diagram</h2>
+                </div>
+                <div class="diagram-container">
+                    <p class="diagram-description">Visual representation of the Deterministic Finite Automaton that validates both OLD and NEW NIC formats</p>
+                    <div class="svg-diagram-wrapper">
+                        <svg viewBox="0 0 1400 600" xmlns="http://www.w3.org/2000/svg" class="dfa-diagram">
+                            <!-- Define arrow markers -->
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                    <polygon points="0 0, 10 3, 0 6" fill="#667eea" />
+                                </marker>
+                                <marker id="arrowhead-reject" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                    <polygon points="0 0, 10 3, 0 6" fill="#ff6b6b" />
+                                </marker>
+                            </defs>
+                            
+                            <!-- States Row 1 (q0-q4) -->
+                            <g class="state-group">
+                                <circle cx="50" cy="100" r="30" class="state-initial" />
+                                <text x="50" y="105" class="state-label">q0</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="150" cy="100" r="30" class="state-normal" />
+                                <text x="150" y="105" class="state-label">q1</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="250" cy="100" r="30" class="state-normal" />
+                                <text x="250" y="105" class="state-label">q2</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="350" cy="100" r="30" class="state-normal" />
+                                <text x="350" y="105" class="state-label">q3</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="450" cy="100" r="30" class="state-normal" />
+                                <text x="450" y="105" class="state-label">q4</text>
+                            </g>
+                            
+                            <!-- States Row 2 (q5-q9) -->
+                            <g class="state-group">
+                                <circle cx="550" cy="100" r="30" class="state-normal" />
+                                <text x="550" y="105" class="state-label">q5</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="650" cy="100" r="30" class="state-normal" />
+                                <text x="650" y="105" class="state-label">q6</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="750" cy="100" r="30" class="state-normal" />
+                                <text x="750" y="105" class="state-label">q7</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="850" cy="100" r="30" class="state-normal" />
+                                <text x="850" y="105" class="state-label">q8</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="950" cy="100" r="30" class="state-normal" />
+                                <text x="950" y="105" class="state-label">q9</text>
+                            </g>
+                            
+                            <!-- States Row 3 (q10-q12) -->
+                            <g class="state-group">
+                                <circle cx="1050" cy="250" r="30" class="state-normal" />
+                                <text x="1050" y="255" class="state-label">q10</text>
+                            </g>
+                            
+                            <g class="state-group">
+                                <circle cx="1150" cy="250" r="30" class="state-normal" />
+                                <text x="1150" y="255" class="state-label">q11</text>
+                            </g>
+                            
+                            <g class="state-group">
+                <circle cx="1250" cy="250" r="30" class="state-accept" />
+                <circle cx="1250" cy="250" r="25" class="state-accept-inner" />
+                <text x="1250" y="245" class="state-label-small">ACCEPT</text>
+                <text x="1250" y="260" class="state-label-small">NEW</text>
+            </g>
+            
+            <!-- Accept States -->
+            <g class="state-group">
+                <circle cx="1050" cy="100" r="30" class="state-accept" />
+                <circle cx="1050" cy="100" r="25" class="state-accept-inner" />
+                <text x="1050" y="95" class="state-label-small">ACCEPT</text>
+                <text x="1050" y="110" class="state-label-small">OLD</text>
+            </g>
+            
+            <!-- Reject State -->
+            <g class="state-group">
+                <circle cx="450" cy="400" r="30" class="state-reject" />
+                <text x="450" y="405" class="state-label">REJECT</text>
+            </g>
+                            
+                            <!-- Arrows q0 to q9 (digit transitions) -->
+                            <line x1="80" y1="100" x2="120" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="100" y="90" class="transition-label">digit</text>
+                            
+                            <line x1="180" y1="100" x2="220" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="200" y="90" class="transition-label">digit</text>
+                            
+                            <line x1="280" y1="100" x2="320" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="300" y="90" class="transition-label">digit</text>
+                            
+                            <line x1="380" y1="100" x2="420" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="400" y="90" class="transition-label">digit</text>
+                            
+                            <line x1="480" y1="100" x2="520" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="500" y="90" class="transition-label">digit</text>
+                            
+                            <line x1="580" y1="100" x2="620" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="600" y="90" class="transition-label">digit</text>
+                            
+                            <line x1="680" y1="100" x2="720" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="700" y="90" class="transition-label">digit</text>
+                            
+                            <line x1="780" y1="100" x2="820" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="800" y="90" class="transition-label">digit</text>
+                            
+                            <line x1="880" y1="100" x2="920" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="900" y="90" class="transition-label">digit</text>
+                            
+                            <!-- q9 to ACCEPT_OLD (V/X) -->
+                            <line x1="980" y1="100" x2="1020" y2="100" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="1000" y="90" class="transition-label">V/X</text>
+                            
+                            <!-- q9 to q10 (digit) -->
+                            <path d="M 960 125 Q 1000 180 1030 230" class="transition-arrow" marker-end="url(#arrowhead)" fill="none"/>
+                            <text x="990" y="180" class="transition-label">digit</text>
+                            
+                            <!-- q10 to q11 -->
+                            <line x1="1080" y1="250" x2="1120" y2="250" class="transition-arrow" marker-end="url(#arrowhead)" />
+                            <text x="1100" y="240" class="transition-label">digit</text>
+                            
+            <!-- q11 to ACCEPT NEW -->
+            <line x1="1180" y1="250" x2="1220" y2="250" class="transition-arrow" marker-end="url(#arrowhead)" />
+            <text x="1200" y="240" class="transition-label">digit</text>
+                            
+                            <!-- Reject transitions (dashed) -->
+                            <line x1="50" y1="130" x2="430" y2="375" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="150" y1="130" x2="440" y2="370" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="250" y1="130" x2="445" y2="370" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="350" y1="130" x2="450" y2="370" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="450" y1="130" x2="450" y2="370" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="550" y1="130" x2="455" y2="375" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="650" y1="130" x2="460" y2="375" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="750" y1="130" x2="465" y2="375" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="850" y1="130" x2="470" y2="375" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="950" y1="130" x2="475" y2="375" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="1050" y1="280" x2="475" y2="400" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <line x1="1150" y1="280" x2="475" y2="405" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <!-- ACCEPT OLD to REJECT -->
+                            <line x1="1030" y1="120" x2="470" y2="385" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            <!-- ACCEPT NEW to REJECT -->
+                            <line x1="1230" y1="270" x2="475" y2="390" class="reject-arrow" marker-end="url(#arrowhead-reject)" stroke-dasharray="5,5"/>
+                            
+                            <text x="250" y="320" class="reject-label">other</text>
+                        </svg>
+                    </div>
+                    <div class="diagram-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #BBDEFB; border: 2px solid #1565C0;"></span>
+                            <span>Start State</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: white; border: 2px solid #333;"></span>
+                            <span>Intermediate States</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #90EE90; border: 2px solid #2E7D32;"></span>
+                            <span>Accept States</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FFCDD2; border: 2px solid #C62828;"></span>
+                            <span>Reject State</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Validation Form -->
+            <section class="validation-section">
+                <div class="section-header">
+                    <div class="section-icon">🔍</div>
+                    <h2>Validate NIC Number</h2>
+                </div>
+                <div class="form-container">
+                    <form id="nicForm">
+                        <div class="input-group">
+                            <label for="nicInput">
+                                <span class="label-text">Enter NIC Number</span>
+                                <span class="label-hint">Type or paste your NIC number below</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🆔</span>
+                                <input 
+                                    type="text" 
+                                    id="nicInput" 
+                                    name="nic" 
+                                    placeholder="e.g., 931234567V or 199923456789"
+                                    autocomplete="off"
+                                    required
+                                >
+                                <button type="button" class="clear-btn" id="clearBtn" title="Clear input">✕</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-validate">
+                            <span class="btn-icon">✓</span>
+                            <span class="btn-text">Validate NIC</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <h2>📊 Validation Results</h2>
+                
+                <!-- Basic Result -->
+                <div id="resultBasic" class="result-card">
+                    <div class="result-header">
+                        <span id="resultIcon" class="result-icon"></span>
+                        <span id="resultStatus" class="result-status"></span>
+                    </div>
+                    <div class="result-details">
+                        <p><strong>NIC Number:</strong> <span id="resultNIC"></span></p>
+                        <p><strong>Type:</strong> <span id="resultType"></span></p>
+                    </div>
+                </div>
+
+                <!-- Extracted Information (for NEW NIC) -->
+                <div id="infoSection" class="info-card hidden">
+                    <h3>📝 Extracted Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Birth Year:</span>
+                            <span id="infoBirthYear" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Gender:</span>
+                            <span id="infoGender" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Day Code:</span>
+                            <span id="infoDayCode" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Actual Day:</span>
+                            <span id="infoActualDay" class="info-value"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DFA Simulation -->
+                <div id="dfaSection" class="dfa-card">
+                    <h3>🤖 DFA Simulation</h3>
+                    <div class="dfa-info">
+                        <p><strong>DFA Used:</strong> <span id="dfaUsed"></span></p>
+                        <p><strong>Result:</strong> <span id="dfaResult"></span></p>
+                    </div>
+
+                    <div class="transitions-container">
+                        <h4>State Transitions:</h4>
+                        <button id="toggleTransitions" class="btn-toggle">Show Transitions</button>
+                        <pre id="dfaTransitions" class="transitions-log hidden"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Test Cases Section -->
+            <section class="test-section">
+                <div class="section-header">
+                    <div class="section-icon">🧪</div>
+                    <h2>Quick Test Cases</h2>
+                </div>
+                <p class="section-description">Click on any test case below to instantly validate it</p>
+                <div class="test-tabs">
+                    <button class="tab-btn active" data-tab="valid">✓ Valid NICs</button>
+                    <button class="tab-btn" data-tab="invalid">✗ Invalid NICs</button>
+                </div>
+                <div class="test-cases-container">
+                    <div class="test-cases active" id="valid-cases">
+                        <div class="test-case valid" data-nic="931234567V">
+                            <div class="test-icon">🆔</div>
+                            <div class="test-content">
+                                <span class="test-nic">931234567V</span>
+                                <small>Valid OLD NIC</small>
+                            </div>
+                        </div>
+                        <div class="test-case valid" data-nic="123456789X">
+                            <div class="test-icon">🆔</div>
+                            <div class="test-content">
+                                <span class="test-nic">123456789X</span>
+                                <small>Valid OLD NIC</small>
+                            </div>
+                        </div>
+                        <div class="test-case valid" data-nic="199923456789">
+                            <div class="test-icon">🆕</div>
+                            <div class="test-content">
+                                <span class="test-nic">199923456789</span>
+                                <small>Valid NEW NIC</small>
+                            </div>
+                        </div>
+                        <div class="test-case valid" data-nic="200056789012">
+                            <div class="test-icon">🆕</div>
+                            <div class="test-content">
+                                <span class="test-nic">200056789012</span>
+                                <small>Valid NEW NIC</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="test-cases" id="invalid-cases">
+                        <div class="test-case invalid" data-nic="931234567Z">
+                            <div class="test-icon">❌</div>
+                            <div class="test-content">
+                                <span class="test-nic">931234567Z</span>
+                                <small>Invalid Suffix</small>
+                            </div>
+                        </div>
+                        <div class="test-case invalid" data-nic="12345678V">
+                            <div class="test-icon">❌</div>
+                            <div class="test-content">
+                                <span class="test-nic">12345678V</span>
+                                <small>Too Short</small>
+                            </div>
+                        </div>
+                        <div class="test-case invalid" data-nic="1993A2345678">
+                            <div class="test-icon">❌</div>
+                            <div class="test-content">
+                                <span class="test-nic">1993A2345678</span>
+                                <small>Contains Letter</small>
+                            </div>
+                        </div>
+                        <div class="test-case invalid" data-nic="123456789">
+                            <div class="test-icon">❌</div>
+                            <div class="test-content">
+                                <span class="test-nic">123456789</span>
+                                <small>Invalid Length</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NIC Validator</h4>
+                    <p>Advanced validation system for Sri Lankan National Identity Cards</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technologies</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">DFA</span>
+                        <span class="tech-tag">Regex</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Project Info</h4>
+                    <p>Automata Theory & Formal Languages</p>
+                    <p>© 2025 All Rights Reserved</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Wait for Mermaid to load and render diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if mermaid is loaded
+            if (typeof window.mermaid !== 'undefined') {
+                console.log('Mermaid loaded successfully');
+                window.mermaid.run();
+            } else {
+                console.error('Mermaid failed to load');
+            }
+        });
+
+        // Clear button functionality
+        document.getElementById('clearBtn').addEventListener('click', function() {
+            document.getElementById('nicInput').value = '';
+            document.getElementById('nicInput').focus();
+        });
+
+        // Tab switching for test cases
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabName = this.getAttribute('data-tab');
+                
+                // Update active tab button
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding test cases
+                document.querySelectorAll('.test-cases').forEach(tc => tc.classList.remove('active'));
+                document.getElementById(tabName + '-cases').classList.add('active');
+            });
+        });
+
+        // Form submission handler
+        document.getElementById('nicForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nicInput = document.getElementById('nicInput').value.trim();
+            
+            if (!nicInput) {
+                showNotification('Please enter a NIC number', 'warning');
+                return;
+            }
+            
+            // Show loading state
+            const validateBtn = document.querySelector('.btn-validate');
+            const btnText = validateBtn.querySelector('.btn-text');
+            const btnLoader = validateBtn.querySelector('.btn-loader');
+            
+            btnText.textContent = 'Validating...';
+            btnLoader.classList.add('active');
+            validateBtn.disabled = true;
+            validateBtn.classList.add('loading');
+            
+            try {
+                // Call validation API
+                const response = await fetch('/validate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ nic: nicInput })
+                });
+                
+                const data = await response.json();
+                
+                // Display results
+                displayResults(data);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('An error occurred during validation. Please try again.', 'error');
+            } finally {
+                // Reset button
+                btnText.textContent = 'Validate NIC';
+                btnLoader.classList.remove('active');
+                validateBtn.disabled = false;
+                validateBtn.classList.remove('loading');
+            }
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 10);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Display validation results
+        function displayResults(data) {
+            const resultsSection = document.getElementById('resultsSection');
+            resultsSection.classList.remove('hidden');
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Basic result
+            const resultIcon = document.getElementById('resultIcon');
+            const resultStatus = document.getElementById('resultStatus');
+            const resultBasic = document.getElementById('resultBasic');
+            
+            if (data.valid) {
+                resultIcon.textContent = '✅';
+                resultStatus.textContent = data.validation_result;
+                resultBasic.className = 'result-card valid';
+                // Clear all inline styles for valid state
+                resultBasic.style.cssText = '';
+                resultIcon.style.cssText = '';
+                resultStatus.style.cssText = '';
+            } else {
+                resultIcon.textContent = '❌';
+                resultStatus.textContent = data.validation_result || 'INVALID NIC';
+                resultBasic.className = 'result-card invalid';
+                // Apply strong red styling for invalid results
+                resultBasic.style.cssText = 'background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important; border-color: #dc2626 !important; border-width: 4px !important; box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35) !important;';
+                // Red cross mark with red glow
+                resultIcon.style.cssText = 'color: #dc2626 !important; text-shadow: 0 0 10px rgba(220, 38, 38, 0.8) !important; filter: none !important;';
+                // Red status text
+                resultStatus.style.cssText = 'color: #dc2626 !important; font-weight: 800 !important; text-shadow: 1px 1px 2px rgba(0,0,0,0.1) !important;';
+            }
+            
+            const nicElement = document.getElementById('resultNIC');
+            const typeElement = document.getElementById('resultType');
+            nicElement.textContent = data.nic;
+            typeElement.textContent = data.nic_type || 'INVALID';
+            
+            // Force red text for invalid results
+            if (!data.valid) {
+                const detailsParagraphs = resultBasic.querySelectorAll('.result-details p, .result-details strong, .result-details span');
+                detailsParagraphs.forEach(el => {
+                    el.style.color = '#7f1d1d';
+                    el.style.fontWeight = '600';
+                });
+            }
+            
+            // Extracted information (for NEW NIC)
+            const infoSection = document.getElementById('infoSection');
+            
+            if (data.valid && data.nic_type === 'NEW' && data.info) {
+                infoSection.classList.remove('hidden');
+                
+                document.getElementById('infoBirthYear').textContent = data.info.birth_year || 'N/A';
+                document.getElementById('infoGender').textContent = data.info.gender || 'N/A';
+                document.getElementById('infoDayCode').textContent = data.info.day_code || 'N/A';
+                document.getElementById('infoActualDay').textContent = data.info.actual_day || 'N/A';
+            } else {
+                infoSection.classList.add('hidden');
+            }
+            
+            // DFA simulation results
+            if (data.dfa_result) {
+                document.getElementById('dfaUsed').textContent = data.dfa_result.dfa_used || 'NONE';
+                document.getElementById('dfaResult').textContent = data.dfa_result.type || 'N/A';
+                
+                const transitionsLog = document.getElementById('dfaTransitions');
+                if (data.dfa_result.transitions) {
+                    transitionsLog.textContent = data.dfa_result.transitions.join('\n');
+                }
+            }
+        }
+        
+        // Toggle transitions visibility
+        document.getElementById('toggleTransitions').addEventListener('click', function() {
+            const transitionsLog = document.getElementById('dfaTransitions');
+            transitionsLog.classList.toggle('hidden');
+            this.textContent = transitionsLog.classList.contains('hidden') ? 'Show Transitions' : 'Hide Transitions';
+        });
+        
+        // Test case buttons with animation
+        document.querySelectorAll('.test-case').forEach(button => {
+            button.addEventListener('click', function() {
+                // Add click animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+                
+                const nic = this.getAttribute('data-nic');
+                document.getElementById('nicInput').value = nic;
+                
+                // Scroll to form and submit
+                document.querySelector('.validation-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    document.getElementById('nicForm').dispatchEvent(new Event('submit'));
+                }, 500);
+            });
+        });
+
+        // Input animation on focus
+        const nicInput = document.getElementById('nicInput');
+        nicInput.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        nicInput.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+
+        // Show clear button when input has value
+        nicInput.addEventListener('input', function() {
+            const clearBtn = document.getElementById('clearBtn');
+            if (this.value.length > 0) {
+                clearBtn.style.display = 'flex';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

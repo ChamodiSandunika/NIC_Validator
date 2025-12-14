@@ -1,0 +1,4 @@
+# Requirements file for NIC Validator project
+# Install with: pip install -r requirements.txt
+
+flask>=2.0.0
