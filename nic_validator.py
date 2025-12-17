@@ -1,31 +1,3 @@
-"""
-NIC Validator - Regular Expression Based
-=========================================
-
-This module validates Sri Lankan National Identity Card (NIC) numbers using
-Regular Expressions (RE) and extracts information from valid NICs.
-
-NIC Formats in Sri Lanka:
-
-1. OLD NIC (used before 2016):
-   - Format: 9 digits followed by 'V' or 'X'
-   - Example: 931234567V, 800987654X
-   - Regex: ^[0-9]{9}[VX]$
-   
-2. NEW NIC (used from 2016 onwards):
-   - Format: 12 digits
-   - Example: 199312345678, 200034567890
-   - Regex: ^[0-9]{12}$
-   
-3. COMBINED regex for both formats:
-   - Regex: ^(?:[0-9]{9}[VX]|[0-9]{12})$
-
-Information Extraction from NEW NIC:
-- First 4 digits: Birth year (e.g., 1993)
-- Next 3 digits: Day code (001-366 for males, 501-866 for females)
-- Gender: Day code >= 500 → Female, Day code < 500 → Male
-"""
-
 import re
 
 
@@ -43,24 +15,12 @@ class NICValidator:
     COMBINED_PATTERN = r'^(?:[0-9]{9}[VX]|[0-9]{12})$'
     
     def __init__(self):
-        """Initialize compiled regex patterns for efficiency"""
+        #Initialize compiled regex patterns for efficiency
         self.old_nic_regex = re.compile(self.OLD_NIC_PATTERN, re.IGNORECASE)
         self.new_nic_regex = re.compile(self.NEW_NIC_PATTERN)
         self.combined_regex = re.compile(self.COMBINED_PATTERN, re.IGNORECASE)
     
     def validate_nic(self, nic):
-        """
-        Validate NIC number using Regular Expressions.
-        
-        This method checks if the given NIC matches OLD or NEW format
-        and returns the validation result.
-        
-        Args:
-            nic (str): NIC number to validate
-            
-        Returns:
-            str: 'VALID OLD NIC', 'VALID NEW NIC', or 'INVALID NIC'
-        """
         # Remove any whitespace
         nic = nic.strip()
         
@@ -76,15 +36,7 @@ class NICValidator:
         return 'INVALID NIC'
     
     def is_valid(self, nic):
-        """
-        Check if NIC is valid (OLD or NEW format).
-        
-        Args:
-            nic (str): NIC number to check
-            
-        Returns:
-            bool: True if valid, False otherwise
-        """
+      
         result = self.validate_nic(nic)
         return 'VALID' in result
     
@@ -97,21 +49,6 @@ class NICValidator:
         - Positions 4-6: Day code (DDD)
           * 001-366: Male (day of year)
           * 501-866: Female (day of year + 500)
-        
-        Example: 199923456789
-        - Birth year: 1999
-        - Day code: 234 (< 500, so Male)
-        
-        Example: 200056789012
-        - Birth year: 2000
-        - Day code: 567 (>= 500, so Female, actual day: 567-500=67)
-        
-        Args:
-            nic (str): NIC number (should be validated first)
-            
-        Returns:
-            dict: Dictionary with birth_year, gender, day_code, and other info
-                  Returns None if not a valid NEW NIC
         """
         nic = nic.strip()
         
